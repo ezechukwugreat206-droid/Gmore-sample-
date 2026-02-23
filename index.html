@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gmore Salon</title>
+  <style>
+    /* General Styles */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #fff5f8;
+      color: #333;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px 0;
+    }
+
+    /* Cart */
+    .cart {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      background-color: #d63384;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      background-color: #ffccd5;
+      padding: 40px 20px;
+      position: relative;
+    }
+
+    .hero h1 {
+      color: #d63384;
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #333;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .hero button {
+      background-color: #d63384;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .hero button:hover {
+      background-color: #a31e60;
+    }
+
+    /* Services Section */
+    .services {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .services h2 {
+      color: #d63384;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    .service-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .card {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 15px;
+      width: 250px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card h3 {
+      color: #333;
+      margin: 10px 0;
+    }
+
+    .card p {
+      color: #555;
+      margin: 5px 0 10px;
+    }
+
+    .card button {
+      background-color: #d63384;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+      font-size: 14px;
+    }
+
+    .card button:hover {
+      background-color: #a31e60;
+    }
+
+    /* Gallery Section */
+    .gallery {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .gallery h2 {
+      color: #d63384;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    .gallery-images {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    /* Footer / Contact */
+    .contact {
+      background-color: #ffccd5;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .contact h2 {
+      color: #d63384;
+      margin-bottom: 15px;
+    }
+
+    .contact a {
+      display: inline-block;
+      background-color: #d63384;
+      padding: 12px 25px;
+      border-radius: 5px;
+      color: white;
+      font-size: 16px;
+    }
+
+    .contact a:hover {
+      background-color: #a31e60;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cart Icon -->
+  <div class="cart" id="cart">🛒 0</div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Gmore Salon</h1>
+    <p>Premium Wig Styling & Hair Services</p>
+    <button><a href="#contact">Book Now</a></button>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services container">
+    <h2>Our Services</h2>
+    <div class="service-cards">
+      <div class="card">
+        <img src="https://i.imgur.com/1q0CQ6V.jpg" alt="Curly Highlight Wig">
+        <h3>Curly Highlight Wig</h3>
+        <p>₦120,000</p>
+        <button onclick="addToCart('Curly Highlight Wig')">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://i.imgur.com/MbJ8ZQ3.jpg" alt="Black Wavy Wig">
+        <h3>Black Wavy Wig</h3>
+        <p>₦120,000</p>
+        <button onclick="addToCart('Black Wavy Wig')">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://i.imgur.com/8m8lfWu.jpg" alt="Grey Straight Wig">
+        <h3>Grey Straight Wig</h3>
+        <p>₦120,000</p>
+        <button onclick="addToCart('Grey Straight Wig')">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://i.imgur.com/5oQw6ze.jpg" alt="Short Black Wig">
+        <h3>Short Black Wig</h3>
+        <p>₦120,000</p>
+        <button onclick="addToCart('Short Black Wig')">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://i.imgur.com/6mhBqZC.jpg" alt="Bob Wig with Bangs">
+        <h3>Bob Wig with Bangs</h3>
+        <p>₦120,000</p>
+        <button onclick="addToCart('Bob Wig with Bangs')">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery container">
+    <h2>Gallery</h2>
+    <div class="gallery-images">
+      <img src="https://i.imgur.com/1q0CQ6V.jpg" alt="Curly Highlight Wig">
+      <img src="https://i.imgur.com/MbJ8ZQ3.jpg" alt="Black Wavy Wig">
+      <img src="https://i.imgur.com/8m8lfWu.jpg" alt="Grey Straight Wig">
+      <img src="https://i.imgur.com/5oQw6ze.jpg" alt="Short Black Wig">
+      <img src="https://i.imgur.com/6mhBqZC.jpg" alt="Bob Wig with Bangs">
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <h2>Contact Gmore Salon</h2>
+    <a href="https://wa.me/2349137415206" target="_blank">Chat on WhatsApp</a>
+  </section>
+
+  <script>
+    let cartCount = 0;
+    function addToCart(wigName) {
+      cartCount++;
+      document.getElementById('cart').textContent = `🛒 ${cartCount}`;
+      alert(wigName + " added to cart!");
+    }
+  </script>
+
+</body>
+  </html>
